@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TunBox Studio 2130 — Hyperviseur Tounsi Tri-Moteur (Démo Web & Téléchargement)</title>
+  <meta name="description" content="TunBox Studio v3.0 (Édition 2130) : hyperviseur open source en dialecte tunisien. Moteur Natif Hyper-V Type 1, TunCore WHPX Pur Go (1900+ MIPS) et QEMU Turbo.">
+  <link rel="icon" type="image/svg+xml" href="./logo-2130.svg">
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --bg: #040711;
+      --panel: rgba(11, 17, 34, 0.86);
+      --card: rgba(17, 25, 48, 0.72);
+      --border: rgba(56, 189, 248, 0.18);
+      --border-strong: rgba(56, 189, 248, 0.4);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --plasma: #ff2a6d;
+      --cyan: #00e5ff;
+      --green: #10b981;
+      --amber: #f59e0b;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.55; overflow-x: hidden;
+    }
+    .bg-grid {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image: linear-gradient(rgba(56,189,248,0.04) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(56,189,248,0.04) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+    .orb { position: fixed; border-radius: 50%; filter: blur(120px); opacity: 0.22; pointer-events: none; z-index: 0; }
+    .orb-1 { width: 480px; height: 480px; background: #ff2a6d; top: -150px; right: -100px; }
+    .orb-2 { width: 520px; height: 520px; background: #00e5ff; bottom: -180px; left: -120px; }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+    /* Navbar */
+    nav {
+      display: flex; justify-content: space-between; align-items: center; padding: 18px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.07); flex-wrap: wrap; gap: 14px;
+    }
+    .nav-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
+    .nav-brand img { width: 42px; height: 42px; filter: drop-shadow(0 0 12px rgba(0,229,255,0.4)); }
+    .nav-brand strong { font-size: 19px; letter-spacing: 0.3px; }
+    .grad {
+      background: linear-gradient(90deg, #ff2a6d, #00e5ff);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .nav-links { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; }
+    .nav-links a:hover { color: #fff; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 18px; border-radius: 11px; font-weight: 700; font-size: 14px;
+      text-decoration: none; border: none; cursor: pointer; color: #fff; transition: all 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .btn-plasma { background: linear-gradient(135deg, #ff2a6d, #be123c); box-shadow: 0 8px 24px rgba(255,42,109,0.3); }
+    .btn-cyber { background: linear-gradient(135deg, #0284c7, #06b6d4); box-shadow: 0 8px 22px rgba(6,182,212,0.28); }
+    .btn-glass { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); color: #fff; }
+    .btn-sm { padding: 7px 12px; font-size: 12.5px; border-radius: 8px; }
+    .btn-success { background: linear-gradient(135deg, #059669, #10b981); }
+    .btn-warn { background: linear-gradient(135deg, #d97706, #f59e0b); }
+
+    /* Hero */
+    .hero {
+      display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 36px; align-items: center;
+      padding: 54px 0 40px;
+    }
+    .kicker {
+      display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 2px;
+      color: var(--cyan); padding: 5px 12px; border-radius: 999px;
+      background: rgba(0,229,255,0.1); border: 1px solid rgba(0,229,255,0.3); margin-bottom: 14px;
+    }
+    .hero h1 { font-size: 44px; line-height: 1.12; margin: 0 0 16px; font-weight: 900; }
+    .hero p { font-size: 16.5px; color: #cbd5e1; margin: 0 0 24px; max-width: 640px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-emblem { text-align: center; }
+    .hero-emblem img {
+      width: 220px; height: 220px;
+      filter: drop-shadow(0 0 36px rgba(0,229,255,0.35)) drop-shadow(0 0 18px rgba(255,42,109,0.3));
+      animation: float 5s ease-in-out infinite;
+    }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+    .notice-pill {
+      margin-top: 18px; padding: 11px 16px; border-radius: 12px; font-size: 13px; color: #bae6fd;
+      background: rgba(14,165,233,0.1); border: 1px solid rgba(56,189,248,0.28);
+    }
+
+    /* Section Headings */
+    section { padding: 34px 0; }
+    .sec-title { font-size: 26px; margin: 0 0 8px; font-weight: 800; }
+    .sec-sub { color: var(--muted); margin: 0 0 22px; font-size: 14.5px; }
+
+    /* Cards Grid */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      background: var(--card); backdrop-filter: blur(14px);
+      border: 1px solid var(--border); border-radius: 16px; padding: 22px;
+    }
+    .tag {
+      display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: 0.8px;
+      padding: 3px 8px; border-radius: 6px; text-transform: uppercase; margin-bottom: 10px;
+    }
+    .tag-hv { background: rgba(0,229,255,0.16); color: #67e8f9; border: 1px solid rgba(0,229,255,0.4); }
+    .tag-tc { background: rgba(255,42,109,0.18); color: #fda4af; border: 1px solid rgba(255,42,109,0.45); }
+    .tag-qm { background: rgba(245,158,11,0.16); color: #fcd34d; border: 1px solid rgba(245,158,11,0.4); }
+
+    /* Interactive Sandbox Cockpit 2130 */
+    .sandbox-shell {
+      background: rgba(8, 13, 28, 0.92); border: 1px solid var(--border-strong);
+      border-radius: 20px; overflow: hidden; box-shadow: 0 25px 65px rgba(0,0,0,0.6);
+    }
+    .sandbox-topbar {
+      display: flex; justify-content: space-between; align-items: center; padding: 12px 18px;
+      background: rgba(255,255,255,0.03); border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 10px;
+    }
+    .window-dots { display: flex; gap: 7px; align-items: center; }
+    .wdot { width: 11px; height: 11px; border-radius: 50%; }
+    .sandbox-body { display: grid; grid-template-columns: 250px 1fr; min-height: 440px; }
+    .sb-side {
+      border-right: 1px solid var(--border); padding: 16px; display: flex; flex-direction: column; gap: 8px;
+      background: rgba(11,17,34,0.7);
+    }
+    .sb-vm {
+      padding: 10px 12px; border-radius: 10px; cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.06); background: rgba(255,255,255,0.02);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .sb-vm.active {
+      border-color: var(--plasma);
+      background: linear-gradient(135deg, rgba(255,42,109,0.18), rgba(0,229,255,0.12));
+    }
+    .sb-main { padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+    .sb-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .sb-stat {
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px;
+    }
+    .sb-stat small { display: block; font-size: 10.5px; color: var(--muted); text-transform: uppercase; }
+    .sb-stat strong { font-size: 16px; }
+    .badge { padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .badge.running { background: rgba(16,185,129,0.2); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.5); }
+    .badge.paused { background: rgba(245,158,11,0.2); color: #fde68a; border: 1px solid rgba(245,158,11,0.5); }
+    .badge.stopped { background: rgba(71,85,105,0.4); color: #cbd5e1; }
+    .term {
+      background: #020617; border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px; font-family: Consolas, Monaco, monospace; font-size: 12.5px;
+      color: #4ade80; min-height: 150px; max-height: 210px; overflow-y: auto; white-space: pre-wrap;
+    }
+    .term-form { display: flex; gap: 8px; }
+    .term-form input {
+      flex: 1; background: #020617; color: #fff; border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 12px; font-family: Consolas, monospace; font-size: 13px;
+    }
+
+    /* Timeline */
+    .timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .step-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+    }
+    .step-ver { font-weight: 900; color: var(--cyan); font-size: 13px; letter-spacing: 1px; }
+    .step-card h4 { margin: 6px 0; font-size: 15px; }
+    .step-card p { margin: 0; font-size: 13px; color: var(--muted); }
+
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.08); padding: 28px 0 42px; margin-top: 28px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      color: var(--muted); font-size: 13px;
+    }
+    footer a { color: var(--cyan); text-decoration: none; }
+
+    @media (max-width: 900px) {
+      .hero, .grid-3, .sandbox-body, .timeline { grid-template-columns: 1fr; }
+      .sb-stats { grid-template-columns: repeat(2, 1fr); }
+      .hero h1 { font-size: 32px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <div class="container">
+    <nav>
+      <a href="#" class="nav-brand">
+        <img src="./logo-2130.svg" alt="TunBox 2130 Logo">
+        <div>
+          <strong>TunBox <span class="grad">2130</span></strong>
+          <div style="font-size:10px;color:#00e5ff;letter-spacing:1.4px;font-weight:700">NEURAL HYPERVISOR v3.0</div>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="#moteurs">Tri-Moteur</a>
+        <a href="#demo">Démo Interactive</a>
+        <a href="#evolution">Évolution</a>
+        <a href="https://github.com/chelbi-bk/tunbox-studio" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/chelbi-bk/tunbox-studio/releases/latest" target="_blank" rel="noopener" class="btn btn-plasma btn-sm">⬇ Télécharger tunbox.exe</a>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero">
+      <div>
+        <span class="kicker">OPEN SOURCE · TUNISIA 2130 · MIT LICENSE</span>
+        <h1>L'hyperviseur tounsi <span class="grad">Tri-Moteur</span> pensé pour 2130.</h1>
+        <p>
+          Démarrez <strong>Zorin OS, Windows 11, Ubuntu ou n'importe quel ISO</strong> en natif sur <strong>Hyper-V Type 1 (0 % QEMU)</strong>, exécutez du code x86 et un noyau Linux directement sur le silicium avec <strong>TunCore WHPX</strong> (validé à <strong>1900.8 MIPS</strong>), et conservez <strong>QEMU Turbo</strong> en option — le tout en dialecte tunisien.
+        </p>
+        <div class="cta-row">
+          <a href="https://github.com/chelbi-bk/tunbox-studio/releases/latest/download/tunbox.exe" class="btn btn-plasma">⬇ Télécharger tunbox.exe (Windows)</a>
+          <a href="#demo" class="btn btn-cyber">⚡ Tester le Cockpit 2130 en ligne</a>
+          <a href="https://github.com/chelbi-bk/tunbox-studio" target="_blank" rel="noopener" class="btn btn-glass">★ Code Source GitHub</a>
+        </div>
+        <div class="notice-pill">
+          <strong>Info technique :</strong> Cette page GitHub Pages héberge gratuitement le portail officiel et une <strong>démo web interactive</strong> du Cockpit 2130. Pour virtualiser sur votre processeur physique (VT-x / AMD-V / Hyper-V), téléchargez l'exécutable <code>tunbox.exe</code> ci-dessus.
+        </div>
+      </div>
+      <div class="hero-emblem">
+        <img src="./logo-2130.svg" alt="Logo TunBox 2130">
+      </div>
+    </header>
+
+    <!-- TRI-ENGINE -->
+    <section id="moteurs">
+      <h2 class="sec-title">Architecture Tri-Moteur</h2>
+      <p class="sec-sub">Choisissez le moteur adapté à chaque usage en un clic, sans enfermement.</p>
+      <div class="grid-3">
+        <div class="card">
+          <span class="tag tag-hv">MOTEUR #1 · PAR DÉFAUT</span>
+          <h3 style="margin:0 0 8px">⚡ Hyper-V Natif (Type 1)</h3>
+          <p style="color:var(--muted);font-size:14px;margin:0">
+            Zéro dépendance externe sous Windows 10/11 Pro & Enterprise. Disques dynamiques <code>VHDX</code>, UEFI avec Secure Boot adapté automatiquement (Off pour Zorin/Linux, On + TPM pour Windows 11), Checkpoints à chaud, télémétrie CPU/RAM temps réel et console <code>vmconnect.exe</code>.
+          </p>
+        </div>
+        <div class="card">
+          <span class="tag tag-tc">MOTEUR #2 · PUR GO</span>
+          <h3 style="margin:0 0 8px">🧬 TunCore Silicium (WHPX)</h3>
+          <p style="color:var(--muted);font-size:14px;margin:0">
+            Micro-hyperviseur maison en Go pur appelant directement <code>WinHvPlatform.dll</code> (0 % QEMU). Partition matérielle VT-x/AMD-V, UART 8250, PIT 8254, chargeur Linux <code>bzImage</code> + <code>initramfs</code> et benchmark matériel mesuré à <strong>1900.8 MIPS en 15.78 ms</strong>.
+          </p>
+        </div>
+        <div class="card">
+          <span class="tag tag-qm">MOTEUR #3 · OPTIONNEL</span>
+          <h3 style="margin:0 0 8px">🔧 QEMU Turbo (QCOW2)</h3>
+          <p style="color:var(--muted);font-size:14px;margin:0">
+            Conservé en option pour la portabilité multi-OS, les disques <code>QCOW2</code>, le contrôle temps réel QMP, les redirections de ports NAT, les dossiers partagés hôte et le clonage instantané.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE WEB SANDBOX -->
+    <section id="demo">
+      <h2 class="sec-title">Cockpit 2130 — Démo Web Interactive</h2>
+      <p class="sec-sub">Essayez l'interface et les commandes en Derja directement dans votre navigateur (simulation temps réel).</p>
+
+      <div class="sandbox-shell">
+        <div class="sandbox-topbar">
+          <div class="window-dots">
+            <span class="wdot" style="background:#ef4444"></span>
+            <span class="wdot" style="background:#f59e0b"></span>
+            <span class="wdot" style="background:#10b981"></span>
+            <span style="margin-left:10px;font-size:12.5px;color:#94a3b8;font-weight:700">TunBox Studio v3.0 — Mode Démo Web Interactive</span>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span class="tag tag-hv" style="margin:0">HV: PRÊT</span>
+            <span class="tag tag-tc" style="margin:0">WHPX: 1900.8 MIPS</span>
+            <span class="tag tag-qm" style="margin:0">QEMU: OPTION</span>
+          </div>
+        </div>
+
+        <div class="sandbox-body">
+          <div class="sb-side">
+            <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">VMs de Démonstration</div>
+            <div class="sb-vm active" data-vm="zorin">
+              <div>
+                <div style="font-weight:700;font-size:13px">Zorin-Native-2130</div>
+                <div style="font-size:11px;color:var(--muted)">Hyper-V · 4 vCPU · 4096 Mo</div>
+              </div>
+              <span id="dot-zorin" class="badge running">Ye5dem</span>
+            </div>
+            <div class="sb-vm" data-vm="tuncore">
+              <div>
+                <div style="font-weight:700;font-size:13px">TunCore-Linux-WHPX</div>
+                <div style="font-size:11px;color:var(--muted)">Pur Go · 0% QEMU · COM1</div>
+              </div>
+              <span id="dot-tuncore" class="badge running">WHPX</span>
+            </div>
+            <div class="sb-vm" data-vm="win11">
+              <div>
+                <div style="font-weight:700;font-size:13px">Win11-Enterprise-Lab</div>
+                <div style="font-size:11px;color:var(--muted)">Hyper-V · Gen2 + TPM</div>
+              </div>
+              <span id="dot-win11" class="badge stopped">We9ef</span>
+            </div>
+            <div style="margin-top:auto;padding-top:12px">
+              <button id="btn-sim-bench" class="btn btn-plasma btn-sm" style="width:100%">⚡ Benchmark Silicium</button>
+            </div>
+          </div>
+
+          <div class="sb-main">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+              <div>
+                <strong id="sb-title" style="font-size:20px">Zorin-Native-2130</strong>
+                <span id="sb-eng" class="tag tag-hv" style="margin:0 0 0 8px">HYPER-V NATIF</span>
+                <span id="sb-state" class="badge running" style="margin-left:6px">Ye5dem</span>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <button class="btn btn-success btn-sm" id="sb-start">▶ Khaddem</button>
+                <button class="btn btn-glass btn-sm" id="sb-pause">⏸ Pause</button>
+                <button class="btn btn-warn btn-sm" id="sb-stop">⏹ Wa9ef</button>
+                <button class="btn btn-cyber btn-sm" id="sb-eject">⏏ Na77i ISO</button>
+              </div>
+            </div>
+
+            <div class="sb-stats">
+              <div class="sb-stat"><small>El Mokh (vCPU)</small><strong id="st-cpu">4 vCPU (14%)</strong></div>
+              <div class="sb-stat"><small>El Dhakra (RAM)</small><strong id="st-ram">4096 Mo</strong></div>
+              <div class="sb-stat"><small>Stockage</small><strong id="st-disk">35 Go VHDX</strong></div>
+              <div class="sb-stat"><small>Moteur</small><strong id="st-mode">Type 1 Natif</strong></div>
+            </div>
+
+            <div id="sb-term" class="term">[TunBox 2130] Mar7ba bik! Cockpit Web interactif 7adher.
+[HYPER-V] Zorin-Native-2130 ye5dem b vitesse Type 1 (0% QEMU).
+[TIP] Clique 3la les boutons l'fou9 walla ekteb commande ta7t (ex: uname -a, thabet, bench, help).</div>
+
+            <form id="sb-form" class="term-form">
+              <input id="sb-input" type="text" placeholder="Ekteb commande (help, thabet, uname -a, bench, free -m)..." autocomplete="off">
+              <button type="submit" class="btn btn-cyber btn-sm">Envoyer ↵</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVOLUTION -->
+    <section id="evolution">
+      <h2 class="sec-title">L'évolution fulgurante : de v1.0 à l'Édition 2130</h2>
+      <p class="sec-sub">D'un défi lancé à l'IA jusqu'à une architecture Tri-Moteur open source.</p>
+      <div class="timeline">
+        <div class="step-card">
+          <div class="step-ver">v1.0 · GENÈSE</div>
+          <h4>Hyperviseur Tounsi (QEMU)</h4>
+          <p>Interface web embarquée en Go, CLI en Derja, contrôle QMP, disques QCOW2, snapshots et première installation réussie de Zorin OS Éducation.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-ver">v2.0 · SILICIUM</div>
+          <h4>Moteur Natif TunCore WHPX</h4>
+          <p>Appels directs à <code>WinHvPlatform.dll</code> en Go pur (0 % QEMU). Premier vCPU maison validé à <strong>1900.8 MIPS en 15.78 ms</strong> sur port série COM1.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-ver">v2.1 · KERNEL</div>
+          <h4>Boot Linux 0 % QEMU</h4>
+          <p>Chargeur Linux Boot Protocol (<code>bzImage</code> + <code>initramfs</code>), émulation UART 8250, timer PIT 8254, xAPIC et injecteur CPIO interactif.</p>
+        </div>
+        <div class="step-card" style="border-color:var(--border-strong)">
+          <div class="step-ver" style="color:var(--plasma)">v3.0 · ÉDITION 2130</div>
+          <h4>Tri-Moteur + Cockpit 2130</h4>
+          <p>Moteur natif <strong>Hyper-V Type 1</strong> par défaut pour lancer Zorin/Windows/Linux sans QEMU, QEMU Turbo conservé en option, design Glassmorphism et logo 2130.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div><strong>TunBox Studio v3.0 (Édition 2130)</strong> — Projet Open Source sous licence MIT · Co-créé en Tunisie</div>
+      <div>
+        <a href="https://github.com/chelbi-bk/tunbox-studio" target="_blank" rel="noopener">GitHub Repo</a> ·
+        <a href="https://github.com/chelbi-bk/tunbox-studio/releases" target="_blank" rel="noopener">Releases (.exe)</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const simVMs = {
+      zorin: {
+        name: 'Zorin-Native-2130', eng: 'HYPER-V NATIF', engClass: 'tag-hv',
+        state: 'Ye5dem', code: 'running', cpu: '4 vCPU (14%)', ram: '4096 Mo', disk: '35 Go VHDX', mode: 'Type 1 Natif', iso: 'Zorin-OS-18.1-Education-64-bit.iso'
+      },
+      tuncore: {
+        name: 'TunCore-Linux-WHPX', eng: 'TUNCORE WHPX', engClass: 'tag-tc',
+        state: 'Ye5dem', code: 'running', cpu: '1 vCPU (1900.8 MIPS)', ram: '256 Mo', disk: 'initramfs-virt', mode: 'Pur Go · 0% QEMU', iso: ''
+      },
+      win11: {
+        name: 'Win11-Enterprise-Lab', eng: 'HYPER-V NATIF', engClass: 'tag-hv',
+        state: 'We9ef', code: 'stopped', cpu: '4 vCPU (0%)', ram: '6144 Mo', disk: '60 Go VHDX', mode: 'UEFI + TPM', iso: 'Win11_24H2_French_x64.iso'
+      }
+    };
+    let curKey = 'zorin';
+
+    function logLine(msg) {
+      const t = document.getElementById('sb-term');
+      t.textContent += '\n' + msg;
+      t.scrollTop = t.scrollHeight;
+    }
+
+    function renderVM() {
+      const v = simVMs[curKey];
+      document.getElementById('sb-title').textContent = v.name;
+      const eng = document.getElementById('sb-eng');
+      eng.textContent = v.eng; eng.className = 'tag ' + v.engClass;
+      const st = document.getElementById('sb-state');
+      st.textContent = v.state; st.className = 'badge ' + v.code;
+      document.getElementById('st-cpu').textContent = v.cpu;
+      document.getElementById('st-ram').textContent = v.ram;
+      document.getElementById('st-disk').textContent = v.disk;
+      document.getElementById('st-mode').textContent = v.mode;
+
+      Object.keys(simVMs).forEach(k => {
+        const d = document.getElementById('dot-' + k);
+        d.textContent = simVMs[k].state;
+        d.className = 'badge ' + simVMs[k].code;
+      });
+    }
+
+    document.querySelectorAll('.sb-vm').forEach(el => {
+      el.addEventListener('click', () => {
+        document.querySelectorAll('.sb-vm').forEach(x => x.classList.remove('active'));
+        el.classList.add('active');
+        curKey = el.getAttribute('data-vm');
+        renderVM();
+        logLine(`[SELECT] Cockpit connecté sur ${simVMs[curKey].name} (${simVMs[curKey].eng}).`);
+      });
+    });
+
+    document.getElementById('sb-start').addEventListener('click', () => {
+      const v = simVMs[curKey];
+      v.state = 'Ye5dem'; v.code = 'running';
+      if (curKey === 'win11') v.cpu = '4 vCPU (18%)';
+      renderVM();
+      logLine(`[RUN] ${v.name} bdet tekhdem sur ${v.eng} !`);
+    });
+    document.getElementById('sb-pause').addEventListener('click', () => {
+      const v = simVMs[curKey];
+      v.state = 'M3alla9'; v.code = 'paused';
+      renderVM();
+      logLine(`[PAUSE] ${v.name} t3all9et (état RAM préservé).`);
+    });
+    document.getElementById('sb-stop').addEventListener('click', () => {
+      const v = simVMs[curKey];
+      v.state = 'We9ef'; v.code = 'stopped';
+      renderVM();
+      logLine(`[STOP] ${v.name} we9fet b salem.`);
+    });
+    document.getElementById('sb-eject').addEventListener('click', () => {
+      const v = simVMs[curKey];
+      if (!v.iso) { logLine(`[INFO] Ma famma 7atta ISO mrakkba fi ${v.name}.`); return; }
+      logLine(`[MREIGUEL] ISO '${v.iso}' tna77at men ${v.name} -> Boot 3al disque dur.`);
+      v.iso = '';
+    });
+
+    function runBench() {
+      const ms = (14.8 + Math.random() * 1.9).toFixed(2);
+      const mips = (30000 / parseFloat(ms)).toFixed(1);
+      logLine(`=== TunCore Native WHPX Benchmark (Simulation Web) ===\nTemps: ${ms} ms | Rendement: ${mips} MIPS | VM-Exits: 136 | RAX: 10000000\nMar7ba men west el vCPU el natif TunCore (100% bla QEMU)!`);
+    }
+    document.getElementById('btn-sim-bench').addEventListener('click', runBench);
+
+    document.getElementById('sb-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const inp = document.getElementById('sb-input');
+      const cmd = inp.value.trim();
+      inp.value = '';
+      if (!cmd) return;
+      logLine('$ ' + cmd);
+      const c = cmd.toLowerCase();
+      if (c === 'help') {
+        logLine('Commandes démo : help | thabet | uname -a | free -m | bench | clear');
+      } else if (c === 'thabet') {
+        logLine('1. Hyper-V Natif (Type 1) : [MREIGUEL] Prêt (0% QEMU)\n2. TunCore Silicium WHPX  : [MREIGUEL] VT-x/AMD-V Actif (1900.8 MIPS)\n3. QEMU Turbo (Option)    : [OK] Disponible pour QCOW2');
+      } else if (c === 'uname -a') {
+        logLine('Linux tunbox-native 6.6-virt #1 SMP x86_64 GNU/Linux (TunCore WHPX 2130)');
+      } else if (c === 'free -m') {
+        logLine('              total   used   free\nMem:           4096    612   3484');
+      } else if (c === 'bench') {
+        runBench();
+      } else if (c === 'clear') {
+        document.getElementById('sb-term').textContent = '[TunBox 2130] Console nettoyée.';
+      } else {
+        logLine(`[TunBox Demo] '${cmd}' exécuté. Télécharge tunbox.exe pour le vrai terminal matériel !`);
+      }
+    });
+  </script>
+</body>
+</html>

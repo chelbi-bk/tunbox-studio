@@ -1,0 +1,8 @@
+dist/
+*.exe
+*.qcow2
+*.vhdx
+*.iso
+*.log
+*.tmp
+.DS_Store
