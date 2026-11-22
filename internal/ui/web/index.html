@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TunBox Studio 2130 — Desktop Portable</title>
+  <meta name="theme-color" content="#040711">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/png" sizes="256x256" href="/logo-2130.png">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" href="/logo-2130.svg">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <div class="app">
+    <!-- SIDEBAR COCKPIT -->
+    <aside class="sidebar">
+      <div class="brand" id="btn-home" title="Retour au Command Center">
+        <img src="/logo-2130.svg" alt="TunBox 2130 Logo" class="logo-svg">
+        <div>
+          <h1>TunBox <span class="accent-grad">2130</span></h1>
+          <span class="version">NATIVE DESKTOP v3.2</span>
+        </div>
+      </div>
+
+      <button id="btn-open-create" class="btn btn-plasma btn-full">
+        <span class="btn-icon">＋</span> Asna3 VM Jdida
+      </button>
+
+      <div class="nav-pills">
+        <button id="btn-nav-dash" class="nav-pill active">
+          <span>◈</span> Command Center
+        </button>
+        <button id="btn-open-native" class="nav-pill">
+          <span>🧬</span> TunCore Silicium (0% QEMU)
+        </button>
+      </div>
+
+      <div class="sidebar-header">
+        <span>VMs Actives & Prêtes</span>
+        <button id="btn-refresh" class="icon-btn" title="Synchroniser">↻</button>
+      </div>
+
+      <div id="vm-list" class="vm-list">
+        <div class="empty-side">Initialisation du scan...</div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="engine-mini-bar" id="mini-engines">
+          <span id="dot-hv" class="mini-pill">HV</span>
+          <span id="dot-tc" class="mini-pill">WHPX</span>
+          <span id="dot-qm" class="mini-pill">QEMU</span>
+        </div>
+        <div class="desktop-meta">
+          <span id="pill-admin" class="meta-chip">🛡 Admin</span>
+          <span id="pill-portable" class="meta-chip">📦 Portable</span>
+        </div>
+        <div id="portable-path" class="portable-path" title="Dossier de données portable">...</div>
+        <div class="footer-actions">
+          <button id="btn-diag" class="btn btn-glass" style="flex:1">⚙ Diagnostic</button>
+          <button id="btn-quit-app" class="btn btn-danger-outline" title="Fermer TunBox Studio proprement">⏻</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN COCKPIT -->
+    <main class="main">
+      <div id="toast" class="toast hidden"></div>
+      <div id="diag-banner" class="banner hidden"></div>
+
+      <!-- 1. COMMAND CENTER (DASHBOARD 2130) -->
+      <section id="dashboard-view" class="dashboard">
+        <div class="hero-2130">
+          <div class="hero-left">
+            <div class="hero-kicker">TRI-ENGINE ARCHITECTURE · TUNISIA 2130</div>
+            <h2>Mar7ba bik fi <span class="accent-grad">TunBox Studio v3.2</span></h2>
+            <p class="hero-sub">Un seul cockpit futuriste pour lancer <strong>Zorin OS, Windows 11, Ubuntu ou n'importe quel ISO</strong> sur le moteur <strong>Natif Hyper-V (Type 1 · 0% QEMU)</strong>, tout en gardant <strong>QEMU Turbo</strong> en option et <strong>TunCore Silicium</strong> en accès direct.</p>
+            <div class="btn-group">
+              <button id="btn-hero-create" class="btn btn-plasma">⚡ Asna3 VM Native (Zorin / Windows / Linux)</button>
+              <button id="btn-hero-native" class="btn btn-cyber">🧬 Lab TunCore Silicium</button>
+            </div>
+          </div>
+          <div class="hero-logo-wrap">
+            <img src="/logo-2130.svg" alt="TunBox 2130 Emblem" class="hero-logo">
+          </div>
+        </div>
+
+        <div class="engine-cards">
+          <div class="engine-card" id="card-eng-hv">
+            <div class="row-between">
+              <span class="eng-tag tag-hv">MOTEUR #1 · PAR DÉFAUT</span>
+              <span id="dash-hv-badge" class="badge stopped">Scan...</span>
+            </div>
+            <h3>⚡ Hyper-V Natif (Type 1)</h3>
+            <p id="dash-hv-msg" class="muted">Zorin OS, Windows 11, Linux & tout ISO · Disques VHDX · Console native vmconnect · 0% QEMU.</p>
+          </div>
+
+          <div class="engine-card" id="card-eng-qm">
+            <div class="row-between">
+              <span class="eng-tag tag-qm">MOTEUR #2 · OPTIONNEL</span>
+              <span id="dash-qm-badge" class="badge stopped">Scan...</span>
+            </div>
+            <h3>🔧 QEMU Turbo (QCOW2)</h3>
+            <p id="dash-qm-msg" class="muted">Conservé en option pour tes VMs QCOW2 existantes, redirections de ports et clones instantanés.</p>
+          </div>
+
+          <div class="engine-card" id="card-eng-tc">
+            <div class="row-between">
+              <span class="eng-tag tag-tc">MOTEUR #3 · SILICIUM</span>
+              <span id="dash-tc-badge" class="badge stopped">Scan...</span>
+            </div>
+            <h3>🧬 TunCore WHPX Pur Go</h3>
+            <p id="dash-tc-msg" class="muted">Appels directs WinHvPlatform.dll · Micro-VM Linux bzImage & Benchmark 1900+ MIPS.</p>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card glow-cyan">
+            <span class="stat-label">Machines Totales</span>
+            <strong id="kpi-total">0</strong>
+          </div>
+          <div class="stat-card glow-green">
+            <span class="stat-label">En Exécution (Ye5dem)</span>
+            <strong id="kpi-running">0</strong>
+          </div>
+          <div class="stat-card glow-pink">
+            <span class="stat-label">VMs Natives Hyper-V</span>
+            <strong id="kpi-hv">0</strong>
+          </div>
+          <div class="stat-card glow-amber">
+            <span class="stat-label">VMs Option QEMU</span>
+            <strong id="kpi-qm">0</strong>
+          </div>
+        </div>
+
+        <div id="hv-setup-card" class="card glass-warn hidden">
+          <div class="row-between">
+            <h3>⚡ Activer le Moteur Natif Hyper-V sur ce PC</h3>
+            <span class="eng-tag tag-hv">0% QEMU</span>
+          </div>
+          <p id="hv-setup-text" class="muted"></p>
+          <pre id="hv-setup-cmd" class="code-strip"></pre>
+        </div>
+      </section>
+
+      <!-- 2. DETAIL MACHINE VIRTUELLE (HYPER-V NATIF OU QEMU OPTION) -->
+      <section id="vm-detail" class="detail hidden">
+        <header class="detail-header glass-bar">
+          <div>
+            <div class="title-row">
+              <h2 id="d-ism">—</h2>
+              <span id="d-engine-badge" class="eng-tag tag-hv">HYPER-V NATIF</span>
+              <span id="d-badge" class="badge">We9ef</span>
+            </div>
+            <p id="d-meta" class="muted">—</p>
+          </div>
+          <div class="toolbar">
+            <button class="btn btn-success" data-action="khaddem">▶ Khaddem</button>
+            <button id="btn-hv-screen" class="btn btn-cyber hidden" data-action="ecran">🖥 Écran Natif</button>
+            <button class="btn btn-glass" data-action="pause">⏸ Pause</button>
+            <button class="btn btn-glass" data-action="kammel">⏯ Kammel</button>
+            <button class="btn btn-glass" data-action="3awed">↻ 3awed</button>
+            <button class="btn btn-warn" data-action="wa9ef">⏹ Wa9ef</button>
+            <button class="btn btn-danger-outline" data-action="force">⚡ Force</button>
+          </div>
+        </header>
+
+        <nav class="tabs">
+          <button class="tab active" data-tab="overview">Cockpit (Nazra 3amma)</button>
+          <button class="tab" data-tab="settings">Configuration (Ta3dil)</button>
+          <button class="tab" data-tab="snapshots">Snapshots (Tsawer)</button>
+          <button class="tab" data-tab="logs">Journal (Logs)</button>
+        </nav>
+
+        <div id="tab-overview" class="tab-panel active">
+          <div class="stats-grid">
+            <div class="stat-card glow-cyan">
+              <span class="stat-label">El Mokh (vCPU)</span>
+              <strong id="o-mokh">—</strong>
+              <div id="o-cpu-bar-wrap" class="meter hidden"><div id="o-cpu-bar" class="meter-fill"></div></div>
+            </div>
+            <div class="stat-card glow-pink">
+              <span class="stat-label">El Dhakra (RAM)</span>
+              <strong id="o-dhakra">—</strong>
+              <span id="o-ram-live" class="stat-sub"></span>
+            </div>
+            <div class="stat-card glow-green">
+              <span class="stat-label">Stockage</span>
+              <strong id="o-disque">—</strong>
+            </div>
+            <div class="stat-card glow-amber">
+              <span class="stat-label">Moteur / Uptime</span>
+              <strong id="o-mode">—</strong>
+              <span id="o-uptime" class="stat-sub"></span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="row-between">
+              <h3>Spécifications Matérielles Virtuelles</h3>
+              <button id="btn-eject-iso" class="btn btn-cyber hidden">⏏ Na77i el ISO (Éjecter)</button>
+            </div>
+            <div class="kv-list" id="o-details"></div>
+          </div>
+
+          <div class="card danger-zone">
+            <div>
+              <h3>Maintenance & Cycle de Vie</h3>
+              <p class="muted">Agrandir le disque virtuel, cloner ou supprimer définitivement la VM.</p>
+            </div>
+            <div class="btn-group">
+              <button id="btn-resize-disk" class="btn btn-glass">+ Zid Disque (Go)</button>
+              <button id="btn-clone-vm" class="btn btn-glass">Na9el (Clone)</button>
+              <button id="btn-delete-vm" class="btn btn-danger">Fassakh el VM</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-settings" class="tab-panel">
+          <form id="form-settings" class="card form-grid">
+            <h3>Ta3dil el Paramètres (el VM lazem tkoun we9fa)</h3>
+            <div class="grid-2">
+              <label>El Mokh (vCPU)
+                <input id="s-mokh" type="number" min="1" max="32" required>
+              </label>
+              <label>El Dhakra (RAM en Mo)
+                <input id="s-dhakra" type="number" min="512" step="256" required>
+              </label>
+            </div>
+
+            <label>Chemin fichier ISO (CD-ROM d'installation — Zorin, Windows, Linux...)
+              <input id="s-iso" type="text" placeholder="Laisser vide pour démarrer directement sur le disque dur">
+            </label>
+
+            <!-- Options spécifiques Hyper-V -->
+            <div id="settings-hv-only" class="hidden">
+              <label class="checkbox-row">
+                <input id="s-secureboot" type="checkbox"> Activer <strong>Secure Boot UEFI</strong> (Cocher pour Windows 11 · Décocher pour Zorin OS / Linux)
+              </label>
+            </div>
+
+            <!-- Options spécifiques QEMU -->
+            <div id="settings-qemu-only" class="form-grid">
+              <div class="grid-2">
+                <label>Type OS
+                  <select id="s-os">
+                    <option value="linux">Linux (VirtIO)</option>
+                    <option value="windows">Windows</option>
+                    <option value="autre">Autre / BSD</option>
+                  </select>
+                </label>
+                <label>Carte Graphique (QEMU)
+                  <select id="s-vga">
+                    <option value="std">Standard VGA (Stable Windows)</option>
+                    <option value="virtio">VirtIO-VGA</option>
+                    <option value="qxl">QXL VGA</option>
+                  </select>
+                </label>
+                <label>Affichage
+                  <select id="s-affichage">
+                    <option value="fenetre">Fenêtre directe</option>
+                    <option value="vnc">Serveur VNC</option>
+                  </select>
+                </label>
+                <label>Accélération Matérielle
+                  <select id="s-accel">
+                    <option value="auto">Automatique (WHPX / KVM / HVF)</option>
+                    <option value="tcg">Émulation Logicielle (TCG multi-thread)</option>
+                  </select>
+                </label>
+                <label>Redirection de ports (Host:Guest)
+                  <input id="s-ports" type="text" placeholder="Ex: 2222:22,8088:80">
+                </label>
+                <label>Dossier hôte partagé (lecture seule)
+                  <input id="s-partage" type="text" placeholder="Ex: C:\PartageVM">
+                </label>
+              </div>
+              <label class="checkbox-row">
+                <input id="s-turbo" type="checkbox"> <strong>Mode Turbo QEMU</strong> (cache=writeback + discard=unmap + CPU max)
+              </label>
+              <label class="checkbox-row">
+                <input id="s-audio" type="checkbox"> Activer la carte son (Intel HDA)
+              </label>
+            </div>
+
+            <div class="grid-2">
+              <label>El Khit (Réseau)
+                <select id="s-reseau">
+                  <option value="nat">NAT / Default Switch (Internet automatique)</option>
+                  <option value="aucun">Bila Réseau</option>
+                </select>
+              </label>
+              <label>Notes
+                <input id="s-notes" type="text" placeholder="Remarques sur cette VM...">
+              </label>
+            </div>
+
+            <div>
+              <button type="submit" class="btn btn-plasma">Sajjel el Ta3dilat</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="tab-snapshots" class="tab-panel">
+          <div class="card">
+            <h3>Khoudh Taswira Jdida (Checkpoint / Snapshot)</h3>
+            <p class="muted" id="snap-hint">Sauvegarde instantanée de l'état complet de ta machine virtuelle.</p>
+            <div class="inline-form">
+              <input id="snap-tag" type="text" placeholder="Ism el taswira (ex: zorin-propre)">
+              <button id="btn-create-snap" class="btn btn-plasma">+ Khoudh Taswira</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3>El Tsawer el Msajlin</h3>
+            <table>
+              <thead><tr><th>ID</th><th>Ism</th><th>Type / Taille</th><th>Date</th><th>Actions</th></tr></thead>
+              <tbody id="snap-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="tab-logs" class="tab-panel">
+          <div class="card">
+            <div class="row-between">
+              <h3>Journal d'activité</h3>
+              <button id="btn-reload-logs" class="btn btn-glass">↻ Rafrichir</button>
+            </div>
+            <pre id="logs-box" class="logs-box">...</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. TUNCORE SILICIUM LAB (0% QEMU WHPX) -->
+      <section id="native-view" class="detail hidden">
+        <header class="detail-header glass-bar">
+          <div>
+            <div class="title-row">
+              <h2>🧬 TunCore Silicium Lab (WHPX Pur Go)</h2>
+              <span id="n-badge" class="badge stopped">Scan...</span>
+            </div>
+            <p class="muted">Micro-hyperviseur maison appelant directement <code>WinHvPlatform.dll</code> — Boot Linux <code>bzImage</code> + Benchmark VT-x/AMD-V.</p>
+          </div>
+        </header>
+
+        <div class="card">
+          <div class="row-between">
+            <h3>1. Noyau Alpine Linux (x86_64 officiel, ~15 Mo)</h3>
+            <span id="nl-assets-badge" class="badge stopped">Non téléchargé</span>
+          </div>
+          <p id="n-cap-msg" class="muted">Chargement...</p>
+          <div class="btn-group" style="margin-top:10px">
+            <button id="btn-dl-alpine" class="btn btn-cyber">⬇ Télécharger Alpine Linux (vmlinuz + initramfs)</button>
+          </div>
+        </div>
+
+        <div class="card form-grid">
+          <div class="row-between">
+            <h3>2. Micro-VM Linux Native (Console Série COM1)</h3>
+            <span id="nl-run-badge" class="badge stopped">We9ef</span>
+          </div>
+          <div class="grid-2">
+            <label>Noyau Linux (bzImage)
+              <input id="nl-kernel" type="text">
+            </label>
+            <label>Initramfs
+              <input id="nl-initrd" type="text">
+            </label>
+            <label>RAM (Mo)
+              <input id="nl-ram" type="number" value="256" min="128" max="2048" step="64">
+            </label>
+            <label>Ligne de commande noyau
+              <input id="nl-cmdline" type="text">
+            </label>
+          </div>
+          <label class="checkbox-row">
+            <input id="nl-inject" type="checkbox" checked> Injecter le shell interactif TunBox (<code>/tunbox-init</code>)
+          </label>
+          <div class="btn-group">
+            <button id="btn-start-linux" class="btn btn-success">▶ Khaddem Linux TunCore</button>
+            <button id="btn-stop-linux" class="btn btn-danger">⏹ Wa9ef</button>
+          </div>
+          <span id="nl-stats" class="muted">En attente...</span>
+          <pre id="nl-console" class="logs-box terminal-box">Prêt pour le démarrage sur silicium WHPX...</pre>
+          <form id="form-linux-cmd" class="inline-form">
+            <input id="nl-input" type="text" placeholder="Commande Linux (uname -a, free -m, ls /)..." autocomplete="off">
+            <button type="submit" class="btn btn-cyber">Envoyer ↵</button>
+          </form>
+        </div>
+
+        <div class="card form-grid">
+          <h3>3. Benchmark Silicium vCPU (1900+ MIPS)</h3>
+          <div class="grid-2">
+            <label>Nombre de cycles CPU
+              <input id="n-cycles" type="number" value="10000000" min="1000" max="500000000" step="1000000">
+            </label>
+            <label>Binaire plat x86 optionnel (.bin)
+              <input id="n-bin" type="text" placeholder="Laisser vide pour benchmark intégré">
+            </label>
+          </div>
+          <div><button id="btn-run-native" class="btn btn-plasma">⚡ Lancer Benchmark Silicium</button></div>
+          <div id="n-results" class="hidden">
+            <div class="stats-grid">
+              <div class="stat-card glow-cyan"><span class="stat-label">Temps</span><strong id="nr-time">—</strong></div>
+              <div class="stat-card glow-green"><span class="stat-label">Rendement</span><strong id="nr-mips">—</strong></div>
+              <div class="stat-card glow-pink"><span class="stat-label">VM-Exits</span><strong id="nr-exits">—</strong></div>
+              <div class="stat-card glow-amber"><span class="stat-label">RAX Final</span><strong id="nr-rax">—</strong></div>
+            </div>
+            <pre id="nr-serial" class="logs-box"></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL CREATION VM (SELECTEUR MOTEUR NATIF vs QEMU + PRESETS OS) -->
+  <div id="modal-create" class="modal hidden">
+    <div class="modal-card modal-wide">
+      <div class="row-between">
+        <h3>⚡ Asna3 VM Jdida — Studio 2130</h3>
+        <button id="btn-close-modal" class="icon-btn">✕</button>
+      </div>
+
+      <form id="form-create" class="form-grid">
+        <div>
+          <span class="field-title">1. Choisis le Moteur de Virtualisation</span>
+          <div class="engine-selector">
+            <label class="eng-choice selected" id="choice-hv">
+              <input type="radio" name="c-engine" value="hyperv" checked>
+              <div class="eng-choice-head">
+                <strong>⚡ Hyper-V Natif (Recommandé)</strong>
+                <span class="eng-tag tag-hv">0% QEMU</span>
+              </div>
+              <span class="muted">Type 1 Windows · Zorin OS, Windows 11, Ubuntu · Affichage ultra-fluide & VHDX.</span>
+            </label>
+            <label class="eng-choice" id="choice-qm">
+              <input type="radio" name="c-engine" value="qemu">
+              <div class="eng-choice-head">
+                <strong>🔧 QEMU Turbo (Option)</strong>
+                <span class="eng-tag tag-qm">QCOW2</span>
+              </div>
+              <span class="muted">Multi-plateforme · Redirection de ports, dossiers partagés & clonage disque.</span>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <span class="field-title">2. Profil Rapide (Preset OS)</span>
+          <div class="preset-row">
+            <button type="button" class="preset-btn active" data-preset="zorin">🐧 Zorin OS / Ubuntu</button>
+            <button type="button" class="preset-btn" data-preset="win11">🪟 Windows 11</button>
+            <button type="button" class="preset-btn" data-preset="server">🖥 Linux Serveur</button>
+            <button type="button" class="preset-btn" data-preset="autre">💾 Autre OS / BIOS</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <label>Ism el VM (sans espaces)
+            <input id="c-ism" type="text" placeholder="ex: Zorin-Native-2130" required>
+          </label>
+          <label>Type OS
+            <select id="c-os">
+              <option value="linux">Linux (Zorin / Ubuntu / Debian — UEFI SecureBoot Off)</option>
+              <option value="windows">Windows 10 / 11 (UEFI SecureBoot On + TPM)</option>
+              <option value="autre">Autre OS (BIOS Gen1)</option>
+            </select>
+          </label>
+          <label>El Mokh (vCPU)
+            <input id="c-mokh" type="number" value="4" min="1" max="32" required>
+          </label>
+          <label>El Dhakra (RAM en Mo)
+            <input id="c-dhakra" type="number" value="4096" min="512" step="256" required>
+          </label>
+          <label>Disque Virtuel (Go)
+            <input id="c-disque" type="number" value="35" min="4" max="2000" required>
+          </label>
+          <label>El Khit (Réseau)
+            <select id="c-reseau">
+              <option value="nat">NAT / Default Switch (Internet automatique)</option>
+              <option value="aucun">Bila Réseau</option>
+            </select>
+          </label>
+        </div>
+
+        <label>Chemin fichier ISO (ex: C:\Users\CHE\Downloads\Zorin-OS-18.1-Education-64-bit.iso)
+          <input id="c-iso" type="text" placeholder="Colle le chemin complet de ton .iso (sans guillemets)">
+        </label>
+
+        <div id="create-qemu-extras" class="grid-2 hidden">
+          <label>Affichage (QEMU)
+            <select id="c-affichage">
+              <option value="fenetre">Fenêtre directe</option>
+              <option value="vnc">VNC (Headless)</option>
+            </select>
+          </label>
+          <label>Redirection Ports (QEMU)
+            <input id="c-ports" type="text" placeholder="ex: 2222:22">
+          </label>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="btn-cancel-modal" class="btn btn-glass">Battel</button>
+          <button type="submit" class="btn btn-plasma">⚡ Asna3 el VM</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL DIAGNOSTIC TRI-MOTEUR -->
+  <div id="modal-diag" class="modal hidden">
+    <div class="modal-card modal-wide">
+      <div class="row-between">
+        <h3>⚙ Diagnostic Tri-Moteur TunBox 2130</h3>
+        <button id="btn-close-diag" class="icon-btn">✕</button>
+      </div>
+      <div id="diag-content" class="kv-list"></div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

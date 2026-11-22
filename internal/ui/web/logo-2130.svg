@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <defs>
+    <radialGradient id="bgCore" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="55%" stop-color="#0b1022"/>
+      <stop offset="100%" stop-color="#04060d"/>
+    </radialGradient>
+    <linearGradient id="crimsonPlasma" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff2a6d"/>
+      <stop offset="55%" stop-color="#e11d48"/>
+      <stop offset="100%" stop-color="#9f1239"/>
+    </linearGradient>
+    <linearGradient id="cyanQuantum" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#a5f3fc"/>
+    </linearGradient>
+    <linearGradient id="cubeTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="cubeLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ff2a6d"/>
+      <stop offset="100%" stop-color="#881337"/>
+    </linearGradient>
+    <linearGradient id="cubeRight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#090d1a"/>
+    </linearGradient>
+    <filter id="neonGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Outer Precision Octagon Shell -->
+  <polygon points="78,14 178,14 242,78 242,178 178,242 78,242 14,178 14,78"
+           fill="url(#bgCore)" stroke="url(#cyanQuantum)" stroke-width="3.5" stroke-opacity="0.85"/>
+  <polygon points="84,24 172,24 232,84 232,172 172,232 84,232 24,172 24,84"
+           fill="none" stroke="#ff2a6d" stroke-width="1.2" stroke-opacity="0.45" stroke-dasharray="10 6"/>
+
+  <!-- Orbital Telemetry Ring -->
+  <circle cx="128" cy="128" r="88" stroke="url(#cyanQuantum)" stroke-width="1.5" stroke-opacity="0.35"/>
+  <path d="M 64 64 A 90 90 0 0 1 192 64" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" filter="url(#neonGlow)"/>
+  <path d="M 192 192 A 90 90 0 0 1 64 192" stroke="#ff2a6d" stroke-width="3" stroke-linecap="round" filter="url(#neonGlow)"/>
+
+  <!-- 2130 Geometric 8-Point Star Frame (Tunisian Heritage Reimagined) -->
+  <rect x="66" y="66" width="124" height="124" rx="14"
+        fill="none" stroke="url(#crimsonPlasma)" stroke-width="2.4" stroke-opacity="0.7"/>
+  <rect x="66" y="66" width="124" height="124" rx="14"
+        transform="rotate(45 128 128)"
+        fill="none" stroke="url(#cyanQuantum)" stroke-width="2.4" stroke-opacity="0.75"/>
+
+  <!-- Isometric Hypervisor Quantum Cube -->
+  <g filter="url(#neonGlow)">
+    <!-- Top Face -->
+    <polygon points="128,72 176,100 128,128 80,100" fill="url(#cubeTop)" stroke="#e0f2fe" stroke-width="1.5"/>
+    <!-- Left Face (Crimson Plasma) -->
+    <polygon points="80,100 128,128 128,184 80,156" fill="url(#cubeLeft)" stroke="#fda4af" stroke-width="1.5"/>
+    <!-- Right Face (Dark Obsidian + Energy Core) -->
+    <polygon points="176,100 176,156 128,184 128,128" fill="url(#cubeRight)" stroke="#38bdf8" stroke-width="1.5"/>
+    <!-- Inner Virtualization Layers -->
+    <polyline points="92,118 128,139 164,118" stroke="#a5f3fc" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <polyline points="92,136 128,157 164,136" stroke="#ff2a6d" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <!-- Central Singularity Node -->
+    <circle cx="128" cy="100" r="8" fill="#ffffff"/>
+    <circle cx="128" cy="100" r="14" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.6"/>
+  </g>
+
+  <!-- Corner Micro-Nodes -->
+  <circle cx="128" cy="24" r="4" fill="#38bdf8"/>
+  <circle cx="128" cy="232" r="4" fill="#ff2a6d"/>
+  <circle cx="24" cy="128" r="4" fill="#ff2a6d"/>
+  <circle cx="232" cy="128" r="4" fill="#38bdf8"/>
+</svg>
