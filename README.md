@@ -12,7 +12,7 @@
 
 ---
 
-**TunBox Studio v3.0 (Édition 2130)** est un hyperviseur open source en dialecte tunisien (Derja en caractères latins), écrit en **Go pur**, qui combine **trois moteurs de virtualisation** dans un cockpit futuriste pensé pour 2130.
+**TunBox Studio v3.0 (Édition 2130)** est un hyperviseur open source en dialecte tunisien (Derja en caractères latins), écrit en **Go pur**, qui combine **trois moteurs de virtualisation** dans un cockpit futuriste 2130.
 
 ## Architecture Tri-Moteur
 
