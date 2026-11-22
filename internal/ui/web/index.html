@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TunBox Studio — Hyperviseur Tounsi</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">TB</div>
+        <div>
+          <h1>TunBox Studio</h1>
+          <span class="version">Hyperviseur Tounsi v1.0</span>
+        </div>
+      </div>
+
+      <button id="btn-open-create" class="btn btn-primary btn-full">+ Asna3 VM Jdida</button>
+
+      <div class="sidebar-header">
+        <span>El VMs Mte3ek</span>
+        <button id="btn-refresh" class="icon-btn" title="Rafrichir">↻</button>
+      </div>
+
+      <div id="vm-list" class="vm-list">
+        <div class="empty-side">Chargement...</div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button id="btn-diag" class="btn btn-ghost btn-full">Thabet mel Système</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div id="toast" class="toast hidden"></div>
+      <div id="diag-banner" class="banner hidden"></div>
+
+      <section id="welcome-view" class="welcome">
+        <div class="welcome-card">
+          <h2>Mar7ba bik fi TunBox Studio</h2>
+          <p>Hyperviseur Type 2 bel Derja — moteur QEMU + accélération matérielle (WHPX / KVM / HVF).</p>
+          <div class="welcome-grid">
+            <div class="feature">
+              <strong>VMs Complètes</strong>
+              <span>Linux, Windows, BSD b disques QCOW2 dynamiques.</span>
+            </div>
+            <div class="feature">
+              <strong>Contrôle QMP</strong>
+              <span>Khaddem, Pause, Kammel, 3awed, Wa9ef b salem.</span>
+            </div>
+            <div class="feature">
+              <strong>Snapshots (Tsawer)</strong>
+              <span>Sajjel 7alet el VM w arja3elha wa9t elli t7eb.</span>
+            </div>
+          </div>
+          <button id="btn-welcome-create" class="btn btn-primary">+ Asna3 awel VM</button>
+        </div>
+      </section>
+
+      <section id="vm-detail" class="detail hidden">
+        <header class="detail-header">
+          <div>
+            <div class="title-row">
+              <h2 id="d-ism">—</h2>
+              <span id="d-badge" class="badge">We9ef</span>
+            </div>
+            <p id="d-meta" class="muted">—</p>
+          </div>
+          <div class="toolbar">
+            <button class="btn btn-success" data-action="khaddem">▶ Khaddem</button>
+            <button class="btn btn-sec" data-action="pause">⏸ Pause</button>
+            <button class="btn btn-sec" data-action="kammel">⏯ Kammel</button>
+            <button class="btn btn-sec" data-action="3awed">↻ 3awed</button>
+            <button class="btn btn-warn" data-action="wa9ef">⏹ Wa9ef</button>
+            <button class="btn btn-danger-outline" data-action="force" title="Arrêt forcé">⚡ Force</button>
+          </div>
+        </header>
+
+        <nav class="tabs">
+          <button class="tab active" data-tab="overview">Nazra 3amma</button>
+          <button class="tab" data-tab="settings">Ta3dil (Paramètres)</button>
+          <button class="tab" data-tab="snapshots">Tsawer (Snapshots)</button>
+          <button class="tab" data-tab="logs">Logs QEMU</button>
+        </nav>
+
+        <div id="tab-overview" class="tab-panel active">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-label">El Mokh (vCPU)</span>
+              <strong id="o-mokh">—</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">El Dhakra (RAM)</span>
+              <strong id="o-dhakra">—</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Disque (QCOW2)</span>
+              <strong id="o-disque">—</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">El Khit (Réseau)</span>
+              <strong id="o-reseau">—</strong>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Tafassil el Machine</h3>
+            <div class="kv-list" id="o-details"></div>
+          </div>
+
+          <div class="card danger-zone">
+            <div>
+              <h3>Actions Okhrin</h3>
+              <p class="muted">Cloni el VM, zid fi 7ajm el disque, walla fassakhha bel koll.</p>
+            </div>
+            <div class="btn-group">
+              <button id="btn-resize-disk" class="btn btn-sec">+ Zid Disque (Go)</button>
+              <button id="btn-clone-vm" class="btn btn-sec">Na9el (Clone)</button>
+              <button id="btn-delete-vm" class="btn btn-danger">Fassakh el VM</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-settings" class="tab-panel">
+          <form id="form-settings" class="card form-grid">
+            <h3>Ta3dil el Paramètres (el VM lazem tkoun we9fa)</h3>
+            <div class="grid-2">
+              <label>Type OS
+                <select id="s-os">
+                  <option value="linux">Linux (VirtIO rapide)</option>
+                  <option value="windows">Windows (IDE + e1000 natif)</option>
+                  <option value="autre">Autre / BSD</option>
+                </select>
+              </label>
+              <label>Affichage
+                <select id="s-affichage">
+                  <option value="fenetre">Fenêtre QEMU directe</option>
+                  <option value="vnc">Serveur VNC (Headless)</option>
+                </select>
+              </label>
+              <label>El Mokh (vCPU)
+                <input id="s-mokh" type="number" min="1" max="32" required>
+              </label>
+              <label>El Dhakra (RAM en Mo)
+                <input id="s-dhakra" type="number" min="256" step="256" required>
+              </label>
+              <label>El Khit (Réseau)
+                <select id="s-reseau">
+                  <option value="nat">NAT (Internet automatique)</option>
+                  <option value="aucun">Bila Réseau (Isolée)</option>
+                </select>
+              </label>
+              <label>Accélération Matérielle
+                <select id="s-accel">
+                  <option value="auto">Automatique (WHPX / KVM / HVF)</option>
+                  <option value="tcg">Émulation Logicielle (TCG)</option>
+                </select>
+              </label>
+            </div>
+
+            <label>Chemin fichier ISO (CD-ROM d'installation)
+              <input id="s-iso" type="text" placeholder="Ex: C:\ISOs\ubuntu-24.04.iso">
+            </label>
+            <label>Redirection de ports (Host:Guest, séparés par virgule)
+              <input id="s-ports" type="text" placeholder="Ex: 2222:22,8088:80">
+            </label>
+            <label>Dossier hôte partagé (lecture seule dans la VM)
+              <input id="s-partage" type="text" placeholder="Ex: C:\PartageVM">
+            </label>
+            <label>Notes
+              <input id="s-notes" type="text" placeholder="Remarques 3al VM hedhi...">
+            </label>
+            <label class="checkbox-row">
+              <input id="s-audio" type="checkbox"> Activer la carte son (Intel HDA)
+            </label>
+
+            <div>
+              <button type="submit" class="btn btn-primary">Sajjel el Ta3dilat</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="tab-snapshots" class="tab-panel">
+          <div class="card">
+            <h3>Khoudh Taswira Jdida (Snapshot)</h3>
+            <p class="muted">Wa9ef el VM 9bal ma tekhdh walla tarja3 lel taswira.</p>
+            <div class="inline-form">
+              <input id="snap-tag" type="text" placeholder="Ism el taswira (ex: 9bal-mise-a-jour)">
+              <button id="btn-create-snap" class="btn btn-primary">+ Khoudh Taswira</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3>El Tsawer el Msajlin</h3>
+            <table>
+              <thead>
+                <tr><th>ID</th><th>Ism (Tag)</th><th>Taille</th><th>Date</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="snap-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="tab-logs" class="tab-panel">
+          <div class="card">
+            <div class="row-between">
+              <h3>Journal QEMU (qemu.log)</h3>
+              <button id="btn-reload-logs" class="btn btn-sec">↻ Rafrichir Logs</button>
+            </div>
+            <pre id="logs-box" class="logs-box">...</pre>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="modal-create" class="modal hidden">
+    <div class="modal-card">
+      <div class="row-between">
+        <h3>Asna3 VM Jdida</h3>
+        <button id="btn-close-modal" class="icon-btn">✕</button>
+      </div>
+      <form id="form-create" class="form-grid">
+        <label>Ism el VM (sans espaces)
+          <input id="c-ism" type="text" placeholder="ex: ubuntu-dev" required>
+        </label>
+        <div class="grid-2">
+          <label>Type OS (Preset)
+            <select id="c-os">
+              <option value="linux">Linux (Ubuntu / Debian / Kali)</option>
+              <option value="windows">Windows 10 / 11</option>
+              <option value="autre">Autre OS</option>
+            </select>
+          </label>
+          <label>Affichage
+            <select id="c-affichage">
+              <option value="fenetre">Fenêtre directe</option>
+              <option value="vnc">VNC (Headless)</option>
+            </select>
+          </label>
+          <label>El Mokh (vCPU)
+            <input id="c-mokh" type="number" value="2" min="1" max="32" required>
+          </label>
+          <label>El Dhakra (RAM en Mo)
+            <input id="c-dhakra" type="number" value="2048" min="256" step="256" required>
+          </label>
+          <label>Disque QCOW2 (Go)
+            <input id="c-disque" type="number" value="25" min="2" max="2000" required>
+          </label>
+          <label>Ports (optionnel)
+            <input id="c-ports" type="text" placeholder="ex: 2222:22">
+          </label>
+        </div>
+        <label>Chemin fichier ISO (optionnel)
+          <input id="c-iso" type="text" placeholder="ex: C:\ISOs\ubuntu.iso">
+        </label>
+        <div class="modal-actions">
+          <button type="button" id="btn-cancel-modal" class="btn btn-sec">Battel</button>
+          <button type="submit" class="btn btn-primary">Asna3 el VM</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-diag" class="modal hidden">
+    <div class="modal-card">
+      <div class="row-between">
+        <h3>Thabet mel Système (Diagnostic)</h3>
+        <button id="btn-close-diag" class="icon-btn">✕</button>
+      </div>
+      <div id="diag-content" class="kv-list"></div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
