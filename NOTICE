@@ -1,0 +1,16 @@
+TunBox Studio v4.0 — Hyperviseur Desktop Portable Tri-Moteur
+Copyright (C) 2026 chelbi-bk (TunBox Studio)
+
+Ce logiciel est distribué en mode Source-Available sous double licence :
+  1. TunBox Studio Non-Commercial License v1.0 (LicenseRef-TunBox-NonCommercial-1.0)
+     — Gratuit pour usage strictement non commercial (voir LICENSE).
+     — Tout usage commercial est interdit sans accord écrit.
+  2. Licence Commerciale TunBox Studio (LicenseRef-TunBox-Commercial)
+     — Obligatoire pour tout usage entreprise, revente, SaaS ou OEM
+       (voir COMMERCIAL_LICENSE.md).
+
+Les noms « TunBox », « TunBox Studio », « TunCore », « TunShare » ainsi que
+les logos et icônes 2130 sont réservés (voir TRADEMARK.md).
+
+Composants tiers utilisés :
+  - github.com/jchv/go-webview2 (Licence MIT) — Liaison Win32 WebView2 pur Go.

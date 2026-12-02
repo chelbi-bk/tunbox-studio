@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="kSea" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00e5c3"/>
+      <stop offset="55%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="kSun" x1="20" y1="16" x2="108" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+    <radialGradient id="kGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00e5c3" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#030914" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="6" y="6" width="116" height="116" rx="28" fill="#061224" stroke="url(#kSea)" stroke-width="3"/>
+  <circle cx="64" cy="64" r="46" fill="url(#kGlow)"/>
+  <!-- Kerkennah 8-Point Mediterranean Star / Octagram -->
+  <polygon points="64,14 75,38 100,28 90,53 114,64 90,75 100,100 75,90 64,114 53,90 28,100 38,75 14,64 38,53 28,28 53,38"
+           fill="none" stroke="url(#kSea)" stroke-width="2.4" stroke-linejoin="round" opacity="0.88"/>
+  <!-- Silicon Hypervisor Die Core -->
+  <rect x="42" y="42" width="44" height="44" rx="10" fill="#081b33" stroke="url(#kSun)" stroke-width="2.6"/>
+  <!-- Kerkennah Waves / Bus Lines -->
+  <path d="M50 56 C55 51, 61 51, 64 56 C67 61, 73 61, 78 56" stroke="#00e5c3" stroke-width="3" stroke-linecap="round"/>
+  <path d="M50 66 C55 61, 61 61, 64 66 C67 71, 73 71, 78 66" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M50 76 C55 71, 61 71, 64 76 C67 81, 73 81, 78 76" stroke="url(#kSun)" stroke-width="3" stroke-linecap="round"/>
+  <!-- Corner Silicon Pins -->
+  <circle cx="64" cy="24" r="3" fill="#fbbf24"/>
+  <circle cx="104" cy="64" r="3" fill="#00e5c3"/>
+  <circle cx="64" cy="104" r="3" fill="#38bdf8"/>
+  <circle cx="24" cy="64" r="3" fill="#00e5c3"/>
+</svg>

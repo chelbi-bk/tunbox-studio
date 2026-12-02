@@ -1,0 +1,75 @@
+TunBox Studio Non-Commercial Source-Available License v1.0
+Copyright (C) 2026 chelbi-bk (TunBox Studio). All rights reserved.
+
+==============================================================================
+1. PURPOSE & ACCEPTANCE
+==============================================================================
+This license governs your use, copying, modification, and redistribution of
+TunBox Studio (the "Software"). By downloading, compiling, running, copying,
+modifying, or distributing the Software, you agree to all terms of this license.
+
+==============================================================================
+2. PERMITTED NON-COMMERCIAL USE (FREE)
+==============================================================================
+Subject to the conditions below, the Licensor grants you a worldwide,
+non-exclusive, royalty-free, revocable copyright license to use, inspect,
+compile, modify, and share the Software STRICTLY FOR NON-COMMERCIAL PURPOSES:
+
+  a) Personal private use by an individual;
+  b) Academic, school, or university education and student learning;
+  c) Non-commercial scientific or technical research;
+  d) Security testing or evaluation on personal non-commercial machines.
+
+==============================================================================
+3. STRICT PROHIBITION OF COMMERCIAL USE
+==============================================================================
+WITHOUT A SEPARATE WRITTEN COMMERCIAL LICENSE FROM THE LICENSOR, YOU ARE
+STRICTLY PROHIBITED FROM USING, COPYING, MODIFYING, OR DISTRIBUTING THE
+SOFTWARE (IN WHOLE OR IN PART) FOR ANY COMMERCIAL PURPOSE, INCLUDING:
+
+  a) Any use inside or on behalf of a for-profit company, commercial
+     organization, freelance/consulting practice, or paid service;
+  b) Selling, renting, leasing, licensing, or sublicensing the Software or
+     any derivative work;
+  c) Bundling, pre-installing (OEM), white-labeling, or embedding the
+     Software (including TunCore, TunShare, or the Desktop UI) into any
+     commercial product or paid offering;
+  d) Providing hosted, cloud, managed, SaaS, or paid technical support
+     services based on the Software.
+
+For any commercial use, you must obtain a Commercial License as described in
+COMMERCIAL_LICENSE.md.
+
+==============================================================================
+4. CONDITIONS FOR NON-COMMERCIAL REDISTRIBUTION
+==============================================================================
+If you redistribute the Software or non-commercial modifications:
+  a) You must include this LICENSE, NOTICE, COMMERCIAL_LICENSE.md, and
+     TRADEMARK.md unchanged;
+  b) You must preserve all copyright and SPDX notices in every source file;
+  c) You must comply with TRADEMARK.md (forks must change the project name
+     and replace all TunBox logos and icons).
+
+==============================================================================
+5. TRADEMARKS & BRAND EXCLUDED
+==============================================================================
+This license grants NO rights to use the names "TunBox", "TunBox Studio",
+"TunCore", "TunShare", or the TunBox 2130 logo and icons (see TRADEMARK.md).
+
+==============================================================================
+6. TERMINATION
+==============================================================================
+Any use of the Software in violation of this license (including any
+unauthorized commercial use) automatically and immediately terminates all
+rights granted to you under this license.
+
+==============================================================================
+7. DISCLAIMER OF WARRANTY & LIMITATION OF LIABILITY
+==============================================================================
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+LICENSOR OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES, DATA LOSS,
+SYSTEM FAILURE, OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT,
+OR OTHERWISE, ARISING FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR THE
+USE OR OTHER DEALINGS IN THE SOFTWARE.

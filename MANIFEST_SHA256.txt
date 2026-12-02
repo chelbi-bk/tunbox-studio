@@ -1,0 +1,66 @@
+==============================================================================
+  TUNBOX STUDIO 5.0 KERKENNAH (SILICON CORE) — SHA-256 INTEGRITY MANIFEST
+==============================================================================
+Product  : TunBox Studio 5.0 Kerkennah — Silicon Core (VirtIO-Blk + FB + i8042)
+Version  : 5.0.0-Kerkennah-Silicon-Portable-Hardened
+------------------------------------------------------------------------------
+596d3a4f31c224cbd1c19576c37f1c7d755b45f138fd4f80f882a0f394c89eab     1547  tunbox/.github/workflows/build-windows.yml
+475a489151a7c67dc950f3986cdb612973f6d609af7dd6552aca7c2265713ad4       75  tunbox/.gitignore
+c43b8ce66a2f99d30389ed8ecb960919c4c8ca89a739292eb1a573702c5d10e8     9331  tunbox/AUDIT_REPORT.md
+327924a6a63194e1326fb1145fd05053fbd77328a7c3f2ef977855f95261658b     1732  tunbox/COMMERCIAL_LICENSE.md
+14b2ae796bc6e5ec948172681143caca62bf3d972bfc33fb0da0cfb11a75bf52     1474  tunbox/CONTRIBUTING.md
+203c5b74dddd949c6af79a2b92bb76c7790d7ddadf8b19ce03fb050871d84cff     2926  tunbox/HARDENING_CHANGELOG.md
+72c70461a98ae5616c9d406856e0a32a1a1d46eff60b9fcd53e0f77422f2711c     4222  tunbox/LICENSE
+f06d5df122a54527c5cccfcc5bb27eb8540d380e1954cb2ec5e892e6815a75c9      839  tunbox/NOTICE
+a34896e5f40e24941763bf334b2ee56240bdb406813e193d5a5ef3b1248b3fd2     4810  tunbox/OBJECTIF_ETAT_ET_PLAN.md
+74f80243355c5055c549f87fd7e39bb266a6f3c61e2a4edbd0ef87dea9ed878d     1861  tunbox/README.md
+4d007ce2921025399f42761350c33416d22ed1176d89059475c7607c71ae0c95      732  tunbox/SECURITY.md
+8e1b42171811a5376f8043cc72d3e57a8c795b00c1df3fcc98a984dbbb4b03c4     1706  tunbox/TRADEMARK.md
+f8cc68a6c9802668be3bf3e9ad04566ca976d08ac29c349307a48a68d7932aa7     2981  tunbox/WINDOWS_NATIVE_VALIDATION.md
+2333f3e36b94e64605335030a3fa908b446297f576fc74c4d26eb34dcf4494b8   358742  tunbox/assets/tunbox-2130.ico
+b186ff4b3e60c4a51600a7f0a7ba26dba1e242183f93a2ceb6d7855704a0ab21     2012  tunbox/assets/tunbox-logo-2130.svg
+641d877fa860077cfe63345df1f402cbde4320a60d91c9c1bf8627b5457b1112     1455  tunbox/assets/tunbox.manifest
+fdef77c8c5aab1fb3b58f3e3db4269839652b8149358a9b4ec11ef8d07c9fbb7     9849  tunbox/cmd/tunbox/main.go
+3df0321de569a2f63170df28812499e855b12396b4fe9d0ec9e8041e1cf588d4      250  tunbox/go.mod
+8175b672bfd7759825ceef49fef8caccdf486039a34a576107ec79abef847f94      774  tunbox/go.sum
+5552cfa4025a04513848a48fb4ca31c06d367c5830fb98b7012055e4145be1f3     1378  tunbox/internal/hyperv/display_stub.go
+60dbbd756b3dbe8b8437c4db5d157d27693bd4441989146ebe1738ad7afe73f1    22200  tunbox/internal/hyperv/display_windows.go
+030866d43fda1ad434fc0bde5d134babef59d02f5a18044632b86c78edc4c480     3111  tunbox/internal/hyperv/manager_stub.go
+c2481501abb4ca5cf59c937806136d1d199c130a5fb27654854253203dbd4288    31281  tunbox/internal/hyperv/manager_windows.go
+e87e8e5d30b89edc8a6b55e4b4db4e61e60c3391c8f7a09f314dfc71a557da95      772  tunbox/internal/hyperv/network_stub.go
+25ea3d4157a930f0b9a2bed0565692816c58272837b0b30e3714ecf15eb39078     7992  tunbox/internal/hyperv/network_windows.go
+06e94e0ff1886bd6513422f6ce6c2143787a15947124f840b0ca4da26da46776     2848  tunbox/internal/hyperv/types.go
+9c6da07c20276a4371b5330b23ea54d0874bdd1a95c32a2d6f84671a9647371e     2385  tunbox/internal/native/cpio.go
+8295557423b5faa1f3874e8a74771dc81f3655dee56c3015a82bc14ddc251430     3337  tunbox/internal/native/framebuffer.go
+04699ccf4f9c312bcc67740146d7b204bebb915a828471d6850ee5dbc0a3feda     2741  tunbox/internal/native/i8042.go
+f591c58ea3c0f2d06c89a214839c96af88da3491e4f4f549336e529c1841d952     4883  tunbox/internal/native/linux_assets.go
+865d110fddc915f724166fe2bc9582b89d5370beec0d1b36c5b92dc3a7a4dba1      984  tunbox/internal/native/linux_stub.go
+0ba0b4456d077abcc288d6d55e8f5e005fbdca676fa459eeb126a0a7247bb57a    24511  tunbox/internal/native/linux_windows.go
+1c62d283569ce1dfda2ad7230bd5864b379d3e686419aa9c0af5148c958345cd     3010  tunbox/internal/native/pic.go
+fd51499347c6bd08c7a3ff3e0215586ba707818314610ec0abdb218181abb387     4493  tunbox/internal/native/pit.go
+a0e704c9c19392de31293da1d1f235f6a25ffca84f385fb24e0f8f65efd665c1     1582  tunbox/internal/native/rtc.go
+6f44c1ed6e099b7e3d7d5d82e060014b477982be8366b02c64da2632eb1ba20c     2085  tunbox/internal/native/timer_devices_test.go
+781164c70a20e3d631624d62a0439104019f941aa00c33338a5eacd7a82be39a     3006  tunbox/internal/native/types.go
+04cc320ae407f11f4bab5a3fef0f945671926b72d6bd2f3f87595476db642f12     2683  tunbox/internal/native/uart.go
+5998d572cf34d9f6449f15cc19543a40c69a1eaa39c7a67eca8cfabebbcc7ac6     8515  tunbox/internal/native/virtio_blk.go
+d086d03e97770d94f72a02e8a47952b1ed5cc8d7bdf91b057348a98a46fd8d10     1075  tunbox/internal/native/whpx_stub.go
+f664130b979e6005a09877a674d7606b60ff115167fac477fb1c5bca1507d011    11585  tunbox/internal/native/whpx_windows.go
+21030a8817245c1c4e2497caf4663120f35623c832694796f4d5e1f57b9d51d6     2969  tunbox/internal/portable/portable.go
+e82d9f2537ed92f9aa1422f4dd2f4d15674fb79c16cf92365f070f77b7eaf0b9    13768  tunbox/internal/share/share.go
+68e98d742eacce424d386e332effb7ad773b9a9719a7bf6ad5a36260e9957eae    40170  tunbox/internal/ui/server.go
+235eb4eb3862fb7b0dcd1c9d4232aa80cf32c6d7a148678d9b4fa0c83458eda9    74547  tunbox/internal/ui/web/app.js
+2333f3e36b94e64605335030a3fa908b446297f576fc74c4d26eb34dcf4494b8   358742  tunbox/internal/ui/web/favicon.ico
+2f7596911f1c01b3aba5cba4ddbb0bb94e852748e321254b9af380ead46c7bd4    42102  tunbox/internal/ui/web/index.html
+5a4d35302b0df21ee730d3a99bbd12b6535707ca77a59e06a4c62e36afec790b    66617  tunbox/internal/ui/web/logo-2130.png
+b186ff4b3e60c4a51600a7f0a7ba26dba1e242183f93a2ceb6d7855704a0ab21     2012  tunbox/internal/ui/web/logo-2130.svg
+8f13b25c26d115bb136d91e7f658fd1f2b6ac63f4150bd5443c909e34efe36c3    27905  tunbox/internal/ui/web/style.css
+7b539cf2a775245b8c2e5ca2b6a084c2bd3f6baa934fe5f04ba0d30db5e56df3     6599  tunbox/internal/vm/config.go
+250f630a4d754ce847017b5d520c18b7383e6d86fea548eb45e79bf0f94d1dfc    19211  tunbox/internal/vm/manager.go
+412ad06bcdd09b8881e2e5b2dd6b775439a0c38c528c718faed22304694695e2     2384  tunbox/internal/vm/qmp.go
+83d924ab5bb07887814234298e8c346afbcc2e6ce2004be73d5de6da86aee3b7    12679  tunbox/internal/vm/vnc_display.go
+0245618aadb1fa365dcc52f54521bfef57069ae62cdfe65106e56e614d229e3e     1605  tunbox/internal/winapp/app_stub.go
+14a913b704c895850e36eb6e7c7ed9ff9136b31a26da3246d18c4424565d0529    14592  tunbox/internal/winapp/app_windows.go
+031e20138a55688f019ebf711bc4edd5b7b796d5064106a721b2022e174e6f64     2783  tunbox/scripts/build_windows.bat
+15dcf3bcd271b66f4debe72b3ef4479e38cea888558ef67c8eefdbb053caa61d     1534  tunbox/scripts/clean_tunbox.bat
+3196c946d6ad497eb5c31de4fb072ba3ae3d15c9e3d946b85f5deb1dea9dea78     2056  tunbox/scripts/diag_tunbox.bat
+feda26ea4049a884d9b93cc86b94404f7152856ed2cb54303331d44f2f989033     8082  tunbox/scripts/validate_windows.ps1
